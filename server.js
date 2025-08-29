@@ -8,12 +8,11 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(cors());
 
-// User details - Replace with your actual details
 const USER_DETAILS = {
-    full_name: "jeffrick_aldho", // Replace with your name in lowercase
-    birth_date: "09052004", // Replace with your birth date in ddmmyyyy format
-    email: "jeffrickaldho@gmail.com", // Replace with your email
-    roll_number: "22BCT0353" // Replace with your roll number
+    full_name: "jeffrick_aldho", 
+    birth_date: "09052004",
+    email: "jeffrickaldho@gmail.com",
+    roll_number: "22BCT0353" 
 };
 
 // Helper function to check if a character is a number
@@ -47,7 +46,7 @@ const createAlternatingCapsString = (alphabets) => {
     // Reverse the array
     allChars.reverse();
     
-    // Apply alternating caps (start with lowercase)
+    // Apply alternating caps (start with uppercase for first char)
     let result = '';
     for (let i = 0; i < allChars.length; i++) {
         if (i % 2 === 0) {
@@ -84,13 +83,13 @@ app.post('/bfhl', (req, res) => {
         data.forEach(item => {
             const itemStr = String(item);
             
-            // Check if entire item is a number
+            // Check if entire item is a number (must be returned as string)
             if (isNumber(itemStr)) {
                 const num = parseInt(itemStr);
                 if (num % 2 === 0) {
-                    evenNumbers.push(itemStr);
+                    evenNumbers.push(itemStr); // Keep as string
                 } else {
-                    oddNumbers.push(itemStr);
+                    oddNumbers.push(itemStr); // Keep as string
                 }
                 sum += num;
             }
@@ -113,9 +112,9 @@ app.post('/bfhl', (req, res) => {
                     if (isNumber(char)) {
                         const num = parseInt(char);
                         if (num % 2 === 0) {
-                            evenNumbers.push(char);
+                            evenNumbers.push(char); // Keep as string
                         } else {
-                            oddNumbers.push(char);
+                            oddNumbers.push(char); // Keep as string
                         }
                         sum += num;
                     } else if (isSpecialCharacter(char)) {
